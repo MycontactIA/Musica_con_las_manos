@@ -658,13 +658,23 @@ function guideHit(s) {
   if (gPos >= TWINKLE.length) { gPos = 0; spawn(m.x, m.y, 1); spawn(m.x, m.y, 1); }
   else spawn(m.x, m.y, 0.6);
 }
+let guideShown = -1;
 function drawGuide(nowSec) {
   const t = guideTarget();
   if (t) {
-    const m = { x: (t.p1.x + t.p2.x) / 2, y: (t.p1.y + t.p2.y) / 2 };
+    // Resalta la cuerda o barra completa que hay que tocar
     const pulse = 0.5 + 0.5 * Math.sin(nowSec * 6);
-    ctx.beginPath(); ctx.arc(m.x, m.y, (18 + 8 * pulse) * sc, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(255,255,255,${0.5 + 0.4 * pulse})`; ctx.lineWidth = 3 * sc; ctx.stroke();
+    ctx.lineCap = "round";
+    ctx.shadowColor = "rgba(255,255,255,0.9)"; ctx.shadowBlur = (12 + 14 * pulse) * sc;
+    ctx.strokeStyle = `rgba(255,255,255,${0.6 + 0.4 * pulse})`;
+    ctx.lineWidth = (mode === "xylo" ? 26 : 6) * sc;
+    ctx.beginPath(); ctx.moveTo(t.p1.x, t.p1.y); ctx.lineTo(t.p2.x, t.p2.y); ctx.stroke();
+    ctx.shadowBlur = 0;
+    // Referencia sonora suave de la nota objetivo, al cambiar de paso
+    if (guideShown !== gPos) {
+      guideShown = gPos;
+      if (actx && actx.state === "running") barNote(t.freq, 0.25, 0);
+    }
   }
   // progreso: puntitos (sin texto)
   const n = TWINKLE.length, gap = 26 * sc, y = H - 40 * sc, x0 = W / 2 - (n - 1) * gap / 2;
@@ -675,7 +685,7 @@ function drawGuide(nowSec) {
   }
 }
 function toggleGuide() {
-  guided = !guided; gPos = 0;
+  guided = !guided; gPos = 0; guideShown = -1;
   document.getElementById("guideBtn").classList.toggle("on", guided);
 }
 
