@@ -33,6 +33,8 @@ Instrumentos virtuales que se tocan en el aire con la cámara web: **arpa llaner
 | Botón Salir | Apaga la cámara y vuelve al menú |
 | F | Pantalla completa |
 
+Puedes tocar con una mano o con un solo dedo; no hace falta tener las dos manos visibles.
+
 En **Cuerdas libres**, junta pulgar e índice de las dos manos a la vez y mantén unos 0.35 s para crear una cuerda fija.
 
 ## Notas

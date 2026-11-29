@@ -348,8 +348,10 @@ function frameLogic(now, pts) {
   } else { pinchStart = null; armed = true; }
 
   // Pulsaciones
-  if (both && prevPts) {
-    for (let h = 0; h < 2; h++) for (const t of TIPS) {
+  // Cada mano (o dedo) puede tocar sola: se compara cada punta con su posición del frame anterior
+  if (pts && pts.length && prevPts) {
+    for (let h = 0; h < pts.length; h++) for (const t of TIPS) {
+      if (!prevPts[h]) continue;
       const cur = pts[h][t], prev = prevPts[h][t];
       const sp = Math.hypot(cur.x - prev.x, cur.y - prev.y);
       if (sp < 0.004 * W || sp > 0.25 * W) continue;     // quieto o salto de tracking
@@ -365,7 +367,7 @@ function frameLogic(now, pts) {
       }
     }
   }
-  prevPts = both ? pts.slice(0, 2) : null;
+  prevPts = pts && pts.length ? pts.slice(0, 2) : null;
 }
 
 /* ---------- Dibujo ---------- */
