@@ -29,6 +29,8 @@ Instrumentos virtuales que se tocan en el aire con la cámara web: **arpa llaner
 | ↑ / ↓ | Subir o bajar un semitono la cuerda seleccionada |
 | Backspace | Borrar la última cuerda creada |
 | C | Borrar todas las cuerdas |
+| G | Guía: la melodía "Estrellita" marca la siguiente nota (arpa y xilófono) |
+| Botón Salir | Apaga la cámara y vuelve al menú |
 | F | Pantalla completa |
 
 En **Cuerdas libres**, junta pulgar e índice de las dos manos a la vez y mantén unos 0.35 s para crear una cuerda fija.
